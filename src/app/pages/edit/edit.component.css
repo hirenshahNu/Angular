@@ -1,0 +1,37 @@
+h3 {
+    margin-top: 1%;
+    margin-left: 0.5%;
+}
+
+.row {
+    width: 25%;
+    float: left;
+    margin-left: 1%;
+}
+
+.row > input {
+    margin-top: 5%;
+}
+
+button {
+    margin-top: 5%;
+    margin-bottom: 5%;
+    width: 25%;    
+}
+
+.orderTable {
+    margin-top: 200px;
+}
+
+.orderTable > .tblList {    
+    width: 90%;
+    text-align: center;
+}
+
+.orderTable > table, th, td {
+    border: 1px solid black;
+}
+
+.orderTable >  table {
+    margin-left: 1%;
+}

@@ -1,0 +1,51 @@
+<h3>Add new orders here</h3>
+<form (ngSubmit)="onSubmit()">
+    <div class="row">
+        <input type="text" id="orderID" name="OrderID" [(ngModel)]="OrderID" placeholder="Enter Order ID" required />
+        <input type="text" id="orderProductID" name="OrderProductID" [(ngModel)]="OrderProductID" placeholder="Enter valid Product ID" required />
+        <input type="text" id="orderQuantity" name="OrderQuantity" [(ngModel)]="OrderQuantity" placeholder="Enter quantity" required />
+        <input type="text" id="orderAmount" name="OrderAmount" [(ngModel)]="OrderAmount" placeholder="Enter tentative amount" required />
+        <input type="date" id="orderDeliveryDate" name="OrderDeliveryDate" [(ngModel)]="OrderDeliveryDate" placeholder="Enter expected delivery date" required />
+        <input type="text" id="orderCustomerName" name="OrderCustomerName" [(ngModel)]="OrderCustomerName" placeholder="Enter customer name" required />
+        <input type="text" id="orderCustomerAddress" name="OrderCustomerAddress" [(ngModel)]="OrderCustomerAddress" placeholder="Enter customer / delivery address" required />
+        <input type="text" id="orderCustomerMobileNo" name="OrderCustomerMobileNo" [(ngModel)]="OrderCustomerMobileNo" placeholder="Enter customer contact" required />
+        <input type="email" id="orderCustomerEmailId" name="OrderCustomerEmailId" [(ngModel)]="OrderCustomerEmailId" placeholder="Enter customer email address" required />
+        <button type="submit" class="btn btn-primary" title="Add">Add</button>
+    </div>
+</form>
+<div class="orderTable" *ngIf="orders.length">
+    <h3>Orders</h3>
+    <table *ngIf="orders.length; else elseBlockOrd" class="tblList">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Charges (in Rs)</th>
+                <th>Delivery Date</th>
+                <th>Customer Name</th>
+                <th>Cudtomer/Delivery Address</th>
+                <th>Customer Contact</th>
+                <th>Customer Email ID</th>                
+            </tr>        
+        </thead>
+        <tbody>
+            <tr *ngFor="let ord of orders">
+                <th>{{ord.orderID}}</th>
+                <th>{{ord.orderProductID}}</th>
+                <th>{{ord.productName}}</th>
+                <th>{{ord.orderQuantity}}</th>
+                <th>{{ord.orderQuantity*ord.productPrice}}</th>
+                <th>{{ord.orderDeliveryDate}}</th>
+                <th>{{ord.orderCustomerName}}</th>
+                <th>{{ord.orderCustomerAddress}}</th>
+                <th>{{ord.orderCustomerMobileNo}}</th>
+                <th>{{ord.orderCustomerEmailId}}</th>                
+            </tr>
+        </tbody>
+    </table>
+    <ng-template #elseBlockOrd>
+        No data found.
+    </ng-template>
+</div>

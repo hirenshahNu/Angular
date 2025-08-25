@@ -1,0 +1,12 @@
+<h3>Login Here!</h3>
+<div class="mainLogin">
+    <form (ngSubmit)="login()">
+        <div class="row">
+            <input type="text" [(ngModel)]="UserName" name="userName" placeholder="Enter Username" required/>
+            <input type="password" [(ngModel)]="Password" name="password" placeholder="Enter Password" required/>
+            <button type="submit" class="btn btn-primary" title="Login">Login</button>
+
+            <p class="unauthorizedMsg" *ngIf="unauthorized" style="color: red;">{{ unauthorized }}</p>
+        </div>
+    </form>
+</div>

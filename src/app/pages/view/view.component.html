@@ -1,0 +1,69 @@
+<h3>Products</h3>
+<table *ngIf="products.length; else elseBlockProd" class="tblList">
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>MRP</th>
+            <th>Manufacturer</th>
+            <th>Manufacturing Date</th>
+            <th>Expiry Date</th>
+            <th>Manufacturer Contact</th>
+            <th>Manufacturer Email ID</th>
+            <th>Batch Number</th>
+        </tr>        
+    </thead>
+    <tbody>
+        <tr *ngFor="let pro of products">
+            <th>{{pro.productID}}</th>
+            <th>{{pro.productName}}</th>
+            <th>{{pro.productPrice}}</th>
+            <th>{{pro.productManufacturer}}</th>
+            <th>{{pro.productManufacturingDate}}</th>
+            <th>{{pro.productExpiryDate}}</th>
+            <th>{{pro.productManufacturerMobileNo}}</th>
+            <th>{{pro.productManufacturerEmailId}}</th>
+            <th>{{pro.productBatchNumber}}</th>
+        </tr>
+    </tbody>
+</table>
+<ng-template #elseBlockProd>
+    No data found.
+</ng-template>
+<br/>
+<div class="orderTable" *ngIf="orders.length">
+    <h3>Orders</h3>
+    <table *ngIf="orders.length elseBlockOrd" class="tblList">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Charges (in Rs)</th>
+                <th>Delivery Date</th>
+                <th>Customer Name</th>
+                <th>Cudtomer/Delivery Address</th>
+                <th>Customer Contact</th>
+                <th>Customer Email ID</th>                
+            </tr>        
+        </thead>
+        <tbody>
+            <tr *ngFor="let ord of orders">
+                <th>{{ord.orderID}}</th>
+                <th>{{ord.orderProductID}}</th>
+                <th>{{ord.productName}}</th>
+                <th>{{ord.orderQuantity}}</th>
+                <th>{{ord.orderQuantity*ord.productPrice}}</th>
+                <th>{{ord.orderDeliveryDate}}</th>
+                <th>{{ord.orderCustomerName}}</th>
+                <th>{{ord.orderCustomerAddress}}</th>
+                <th>{{ord.orderCustomerMobileNo}}</th>
+                <th>{{ord.orderCustomerEmailId}}</th>                
+            </tr>
+        </tbody>
+    </table>
+    <ng-template #elseBlockOrd>
+        No data found.
+    </ng-template>
+</div>
